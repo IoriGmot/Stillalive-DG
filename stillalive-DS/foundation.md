@@ -20,7 +20,7 @@
 | `palette/c084fc` | COLOR | `#C084FC` | — | `var(--palette-c084fc)` |
 | `palette/2b104c` | COLOR | `#2B104C` | — | `var(--palette-2b104c)` |
 | `palette/1c0a31` | COLOR | `#1C0A31` | — | `var(--palette-1c0a31)` |
-| `palette/ece6ef` | COLOR | `#ECE6EF` | — | `var(--palette-ece6ef)` |
+| `palette/ece6ef` | COLOR | `#A48DAF` | — | `var(--palette-ece6ef)` |
 | `palette/111827` | COLOR | `#111827` | — | `var(--palette-111827)` |
 | `palette/d9d9d9` | COLOR | `#D9D9D9` | — | `var(--palette-d9d9d9)` |
 | `palette/1c0a31-80` | COLOR | `#1C0A31` · 80% | — | `var(--palette-1c0a31-80)` |
