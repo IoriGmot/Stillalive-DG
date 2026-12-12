@@ -2,7 +2,10 @@ import { createFilterButton } from './controls.js';
 import { createListMenu } from './list-menu.js';
 import './filter.css';
 
-export function createFilter({ items = [], selected = items[0]?.id, fits = 'All', showLayers = false, onSelect } = {}) {
+export function createFilter({
+  items = [], selected = items[0]?.id, fits = 'All', showLayers = false,
+  inlineLimit = showLayers ? 6 : 3, onSelect,
+} = {}) {
   const root = document.createElement('div');
   root.className = 'stillalive-filter';
   root.dataset.fits = fits;
@@ -15,7 +18,7 @@ export function createFilter({ items = [], selected = items[0]?.id, fits = 'All'
 
   const mobile = fits === '<3';
   const medium = fits === '>3';
-  const count = mobile ? 0 : medium ? (showLayers ? 6 : 3) : items.length;
+  const count = mobile ? 0 : medium ? inlineLimit : items.length;
   const inline = [];
   let trigger;
   let overlay;
