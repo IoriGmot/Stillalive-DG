@@ -29,7 +29,7 @@
 
 .stillalive-header__content > button { inline-size: min(100%, 506px); }
 
-@container stillalive-header (min-width: 837px) {
+@container stillalive-header (min-width: 842px) {
   .stillalive-header__content {
     flex-direction: row;
     justify-content: space-between;

@@ -6,9 +6,9 @@
 
 | Свойство | Тип | По умолчанию | Значения |
 | --- | --- | --- | --- |
-| `Property 1` | VARIANT | `min-837` | `min-837`, `base` |
+| `Property 1` | VARIANT | `min-842` | `min-842`, `base` |
 
-- [Property 1=min-837](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=65-745)
+- [Property 1=min-842](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=65-745)
 - [Property 1=base](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=41-728)
 
 ## [Footer](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=41-963)
@@ -138,7 +138,7 @@ Centered menu row. TextListItem sets the label. Long labels wrap and the row gro
 
 | Компонент | Реализация | Что проверяем |
 | --- | --- | --- |
-| Header | [header.js](../src/components/header.js) | Компактная шапка на 320, 768 и 836 px, широкая на 837 и 1920 px, ширина кнопки до 506 px в компактном варианте |
+| Header | [header.js](../src/components/header.js) | Компактная шапка на 320, 768 и 841 px, широкая на 842 и 1920 px, ширина кнопки до 506 px в компактном варианте |
 | Footer | [footer.js](../src/components/footer.js) | Переход на 1024 px, перенос текста и ссылки на Telegram |
 | Filter-button | [controls.js](../src/components/controls.js) | Наведение, нажатие, выбранное состояние и три положения шеврона из Figma |
 | Filter | [filter.js](../src/components/filter.js) | `All`, `>3`, `<3`, выбор категории и закрытие списка с возвратом фокуса |
@@ -154,7 +154,7 @@ Centered menu row. TextListItem sets the label. Long labels wrap and the row gro
 
 - На [макете 768 px](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=10-1335) стоит компактный Header. Кнопка «Контакты» центрирована и ограничена шириной 506 px через [экземпляр кнопки в исходнике](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=41-742).
 - В [макете 1921](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=1-112) и [макете 1922](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=1-191) стоит актуальный широкий Header высотой 141 px.
-- Широкий Header `min-837` применяется от 837 px. При меньшей ширине используется компактный `base`.
+- Широкий Header `min-842` применяется при ширине контейнера от 842 px. На границе между логотипом и кнопкой остаётся 5 px, по краям — по 24 px. При меньшей ширине используется компактный `base`. [Образец Figma на 842 px](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=98-538)
 - `DropdownListItem` переносит длинный текст и растёт от 52 px. Все три состояния проверены в меню шириной 240 и 318 px.
 - Все десять категорий в `Filter / Fits=All` собраны из `Filter-button`, включая «Процесски».
 

@@ -13,6 +13,6 @@ export default {
 
 export const At320 = { args: { width: 320 } };
 export const At768 = { args: { width: 768 } };
-export const At836 = { args: { width: 836 } };
-export const At837 = { args: { width: 837 } };
+export const At841 = { args: { width: 841 } };
+export const At842 = { args: { width: 842 } };
 export const At1920 = { args: { width: 1920 } };
