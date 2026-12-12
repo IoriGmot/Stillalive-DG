@@ -129,9 +129,18 @@ export function createGallery(works) {
   }
 
   renderTiles();
+  let resizeFrame = 0;
   const resizeObserver = new ResizeObserver(([entry]) => {
-    if (page.isConnected) updateSize(entry.contentRect.width);
-    else resizeObserver.disconnect();
+    if (!page.isConnected) {
+      cancelAnimationFrame(resizeFrame);
+      resizeObserver.disconnect();
+      return;
+    }
+    if (entry.contentRect.width === width) return;
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      if (page.isConnected) updateSize(entry.contentRect.width);
+    });
   });
   resizeObserver.observe(page);
   return page;

@@ -2,6 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imageSizeFromFile } from 'image-size/fromFile';
+import { normalizePath } from 'vite';
 import { galleryFilters } from '../src/gallery/gallery-filters.js';
 
 const imageDirectory = fileURLToPath(new URL('../img/', import.meta.url));
@@ -10,12 +11,21 @@ const supportedFilters = new Set(galleryFilters.map(({ id }) => id));
 const supportedExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 const moduleId = 'virtual:stillalive-gallery';
 const resolvedId = '\0' + moduleId;
+const watchedCatalog = normalizePath(catalogPath);
 
 export function galleryCatalog() {
   return {
     name: 'stillalive-gallery-catalog',
     resolveId(id) {
       return id === moduleId ? resolvedId : null;
+    },
+    handleHotUpdate({ file, server, timestamp }) {
+      if (normalizePath(file) !== watchedCatalog) return;
+      const catalogModule = server.moduleGraph.getModuleById(resolvedId);
+      if (!catalogModule) return;
+      server.moduleGraph.invalidateModule(catalogModule, new Set(), timestamp, true);
+      server.ws.send({ type: 'full-reload', path: '*' });
+      return [];
     },
     async load(id) {
       if (id !== resolvedId) return null;
