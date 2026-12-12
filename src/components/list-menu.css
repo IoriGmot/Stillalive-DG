@@ -1,0 +1,35 @@
+.stillalive-list-menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-near-white);
+  max-inline-size: 100%;
+}
+
+.stillalive-list-menu[data-platform='web'] {
+  inline-size: 240px;
+  padding-block: var(--space-12);
+  border-radius: 2px;
+}
+
+.stillalive-list-menu[data-platform='mobile'] {
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100dvh;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  padding-block: var(--space-24);
+  box-shadow: 1px -2px 8px #aaaaaa40;
+}
+
+.stillalive-list-menu > ul {
+  inline-size: 100%;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.stillalive-list-menu > button { flex-shrink: 0; }

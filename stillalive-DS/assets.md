@@ -23,6 +23,8 @@
 
 Надпись STILLALIVE связана с `text/wordmark-muted` в обоих вариантах. В подписи Footer используются экземпляры Favicon. [Широкий Footer](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=41-906) · [Компактный Footer](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=41-972)
 
+Оригинальные SVG для Storybook и компонентов сохранены в [src/assets](../src/assets). Широкая шапка использует составной экспорт, компактная собирается из трёх отдельных векторов. Тёмный шеврон Selector экспортирован из его экземпляра в Figma.
+
 ## Изображения галереи
 
 Файлы проекта лежат в [img](../img). Пример раскладки находится в [Masonry на макете 1920 px](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=1-70). В Viewer изображение помещается в [слот исходного компонента](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=19-1233).

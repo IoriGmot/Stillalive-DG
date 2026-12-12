@@ -1,0 +1,60 @@
+.stillalive-footer {
+  container: stillalive-footer / inline-size;
+  background: var(--surface-chrome);
+  font-family: 'Roboto Flex Variable', sans-serif;
+  text-align: center;
+}
+
+.stillalive-footer__content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-40);
+  padding: var(--space-48) var(--space-20);
+}
+
+.stillalive-footer h2 {
+  margin: 0;
+  color: var(--text-near-white-muted);
+  font-weight: 200;
+  font-size: 29px;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  font-variation-settings: 'wdth' var(--font-roboto-flex-display-wdth), 'YOPQ' var(--font-roboto-flex-display-yopq);
+}
+
+.stillalive-footer__messages {
+  display: grid;
+  gap: var(--space-20);
+  color: var(--color-near-white-pressed);
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.stillalive-footer__messages p { margin: 0; }
+.stillalive-footer a { color: inherit; }
+
+.stillalive-footer__credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-credit);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@container stillalive-footer (min-width: 1024px) {
+  .stillalive-footer__content { min-block-size: 464px; }
+  .stillalive-footer h2 { font-size: 48px; }
+  .stillalive-footer__messages { font-size: 20px; }
+  .stillalive-footer__credit {
+    flex-direction: row;
+    align-items: flex-end;
+    block-size: 64px;
+    gap: var(--space-16);
+  }
+}

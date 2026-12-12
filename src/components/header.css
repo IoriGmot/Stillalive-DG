@@ -1,0 +1,54 @@
+.stillalive-header {
+  container: stillalive-header / inline-size;
+  background: var(--surface-chrome);
+}
+
+.stillalive-header__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-40);
+  padding: var(--space-32) var(--space-20);
+}
+
+.stillalive-brand {
+  position: relative;
+  inline-size: min(280px, 100%);
+  block-size: 109px;
+}
+
+.stillalive-brand img {
+  position: absolute;
+  display: block;
+}
+
+.stillalive-brand img.stillalive-brand__wide { display: none; }
+.stillalive-brand__wordmark { inline-size: 99.586%; inset: 19.29px 0 auto auto; }
+.stillalive-brand__sign { inline-size: 39.68%; inset: 0.15px 0 auto; margin-inline: auto; }
+.stillalive-brand__title { inline-size: 58.43%; inset: auto 19.864% -3px auto; }
+
+.stillalive-header__content > button { inline-size: min(100%, 506px); }
+
+@container stillalive-header (min-width: 837px) {
+  .stillalive-header__content {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+    padding: var(--space-20) var(--space-24);
+  }
+
+  .stillalive-brand { inline-size: 650px; block-size: 101px; flex-shrink: 0; }
+  .stillalive-brand img { display: none; }
+  .stillalive-brand img.stillalive-brand__wide {
+    display: block;
+    inline-size: 100%;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+
+  .stillalive-header__content > button {
+    flex: 0 0 139px;
+    inline-size: 139px;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,131 @@
+.stillalive-control {
+  background: var(--color-near-white);
+  color: var(--control-ink, var(--color-ink));
+}
+
+@media (hover: hover) {
+  .stillalive-control:hover {
+    background: var(--surface-control-hover);
+    color: var(--control-ink, var(--color-ink));
+  }
+}
+
+.stillalive-control:active {
+  background: var(--color-near-white-pressed);
+  color: var(--control-ink, var(--color-ink));
+}
+
+.stillalive-icon-button,
+.stillalive-selector,
+.stillalive-filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stillalive-icon-button {
+  width: 48px;
+  padding: 0;
+}
+
+.stillalive-selector {
+  gap: var(--space-8);
+  padding-inline: var(--space-16);
+  --control-ink: var(--text-ink-soft);
+}
+
+.stillalive-dropdown-row {
+  width: 100%;
+  min-block-size: 52px;
+  border-radius: 0;
+  padding: var(--space-8) var(--space-12);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.stillalive-filter-button {
+  position: relative;
+  padding: 0 var(--space-12) 3px;
+  gap: var(--space-8);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-white-soft);
+  white-space: nowrap;
+}
+
+.stillalive-filter-button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 3px;
+}
+
+@media (hover: hover) {
+  .stillalive-filter-button:hover::after { background: var(--accent-strong); }
+}
+
+.stillalive-filter-button[data-selected]::after,
+.stillalive-filter-button:active::after {
+  background: var(--accent-default);
+}
+
+.stillalive-filter-button:is(:hover, :active) {
+  background: transparent;
+  color: var(--color-white-soft);
+}
+
+.stillalive-scroll {
+  --scroll-length: 72px;
+  --scroll-thickness: 20px;
+  --scroll-thumb-length: 48px;
+  position: relative;
+  display: inline-block;
+  inline-size: var(--scroll-length);
+  block-size: var(--scroll-thickness);
+}
+
+.stillalive-scroll[data-axis='Y'] {
+  inline-size: var(--scroll-thickness);
+  block-size: var(--scroll-length);
+}
+
+.stillalive-scroll input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: grab;
+}
+
+.stillalive-scroll[data-axis='Y'] input {
+  writing-mode: vertical-lr;
+  direction: ltr;
+}
+
+.stillalive-scroll__thumb {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 1px solid var(--accent-soft);
+  border-radius: 1.5px;
+  background: var(--color-near-white-soft);
+  inline-size: var(--scroll-thumb-length);
+  block-size: 12px;
+  inset-block-start: 4px;
+  inset-inline-start: calc((100% - var(--scroll-thumb-length)) * var(--scroll-offset));
+}
+
+.stillalive-scroll[data-axis='Y'] .stillalive-scroll__thumb {
+  inline-size: 12px;
+  block-size: var(--scroll-thumb-length);
+  inset-inline-start: 4px;
+  inset-block-start: calc((100% - var(--scroll-thumb-length)) * var(--scroll-offset));
+}
+
+.stillalive-scroll:hover .stillalive-scroll__thumb { background: var(--surface-scroll-hover); }
+.stillalive-scroll:active .stillalive-scroll__thumb { background: var(--surface-scroll-pressed); }
+.stillalive-scroll:focus-within .stillalive-scroll__thumb { outline: 2px solid var(--accent-default); }

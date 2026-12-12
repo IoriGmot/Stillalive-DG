@@ -134,6 +134,22 @@ Centered menu row. TextListItem sets the label. Long labels wrap and the row gro
 
 Первая реализация для ревью в Storybook — [Button](../src/components/button.js). `createButton` принимает подпись `label` и обработчик `onClick`. Нативная кнопка поддерживает клавиатуру. Состояния Hover и ActivePressed следуют за указателем и нажатием, фокус виден при навигации с клавиатуры. Минимальная высота 48 px, скругление 2 px, стиль текста `Control/Label`. В Storybook есть исходная подпись и пример «Контакты».
 
+## Реализации для ревью в Storybook
+
+| Компонент | Реализация | Что проверяем |
+| --- | --- | --- |
+| Header | [header.js](../src/components/header.js) | Компактная шапка на 320, 768 и 836 px, широкая на 837 и 1920 px, ширина кнопки до 506 px в компактном варианте |
+| Footer | [footer.js](../src/components/footer.js) | Переход на 1024 px, перенос текста и ссылки на Telegram |
+| Filter-button | [controls.js](../src/components/controls.js) | Наведение, нажатие, выбранное состояние и три положения шеврона из Figma |
+| Filter | [filter.js](../src/components/filter.js) | `All`, `>3`, `<3`, выбор категории и закрытие списка с возвратом фокуса |
+| DropdownListItem | [controls.js](../src/components/controls.js) | Состояния нативной кнопки и перенос длинной подписи |
+| ButtonIcon | [controls.js](../src/components/controls.js) | Кнопка 48 × 48 px, замена иконки и доступное имя |
+| ListMenu | [list-menu.js](../src/components/list-menu.js) | Десктопный список 240 px и мобильный список с прокруткой и кнопкой закрытия |
+| Selector | [controls.js](../src/components/controls.js) | Подпись, шеврон и взаимодействие со списком в изолированной истории |
+| Scroll | [controls.js](../src/components/controls.js) | Оси X и Y, состояние при наведении и перетаскивании, управление клавиатурой |
+
+Ширина Header и Footer определяется контейнером. Формат `Filter` передаётся явно через `fits`, порядок и подписи категорий — через `items`. У `Selector` состояние раскрытия задаёт потребитель, а `Scroll` передаёт значение от 0 до 100 через `onInput`.
+
 ## Применение в WIP
 
 - На [макете 768 px](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=10-1335) стоит компактный Header. Кнопка «Контакты» центрирована и ограничена шириной 506 px через [экземпляр кнопки в исходнике](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=41-742).
