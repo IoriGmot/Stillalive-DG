@@ -6,7 +6,7 @@ import { galleryFilters } from '../src/gallery/gallery-filters.js';
 
 const imageDirectory = fileURLToPath(new URL('../img/', import.meta.url));
 const catalogPath = join(imageDirectory, 'gallery.json');
-const supportedFilters = new Set(galleryFilters.slice(1).map(({ id }) => id));
+const supportedFilters = new Set(galleryFilters.map(({ id }) => id));
 const supportedExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 const moduleId = 'virtual:stillalive-gallery';
 const resolvedId = '\0' + moduleId;
