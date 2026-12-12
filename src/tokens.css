@@ -1,0 +1,16 @@
+@import '@fontsource-variable/roboto-flex';
+
+:root {
+  --palette-1f0c37: #1f0c37;
+  --palette-1f0c37-80: #1f0c37cc;
+  --palette-fbf3fe-80: #fbf3fecc;
+  --palette-c084fc: #c084fc;
+  --palette-6b21a8: #6b21a8;
+  --size-32: 32px;
+  --surface-chrome: var(--palette-1f0c37);
+  --text-chrome-soft: var(--palette-1f0c37-80);
+  --color-near-white-soft: var(--palette-fbf3fe-80);
+  --accent-default: var(--palette-c084fc);
+  --accent-strong: var(--palette-6b21a8);
+  --space-32: var(--size-32);
+}

@@ -1,0 +1,31 @@
+.stillalive-button {
+  appearance: none;
+  box-sizing: border-box;
+  min-block-size: 48px;
+  padding-inline: var(--space-32);
+  border: 0;
+  border-radius: 2px;
+  background: var(--accent-default);
+  color: var(--surface-chrome);
+  font: 500 16px / 1.35 'Roboto Flex Variable', sans-serif;
+  letter-spacing: 0.02em;
+  text-align: center;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .stillalive-button:hover {
+    background: var(--accent-strong);
+    color: var(--color-near-white-soft);
+  }
+}
+
+.stillalive-button:active {
+  background: var(--accent-default);
+  color: var(--text-chrome-soft);
+}
+
+.stillalive-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
