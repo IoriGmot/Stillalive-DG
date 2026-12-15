@@ -1,8 +1,10 @@
 name: Gallery Pages
 
-on:
+'on':
   push:
-    branches: [develop, main]
+    branches:
+      - develop
+      - main
   workflow_dispatch:
 
 permissions:
