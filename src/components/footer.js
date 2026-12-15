@@ -13,9 +13,9 @@ function link(label, href) {
 }
 
 const contacts = [
-  ['Хочешь тату по моему эскизу пиши в TG ', '@IoriGmot', 'https://t.me/IoriGmot'],
-  ['Хочешь тату по своему эскизу - пиши в TG ', '@IoriGmot', 'https://t.me/IoriGmot', ', тоже обсудим'],
-  ['Хочешь скидку - подпишись на канал ', 't.me/stillalive_tg', 'https://t.me/stillalive_tg'],
+  ['Хочешь тату по моему эскизу — пиши в TG ', '@IoriGmot', 'https://t.me/IoriGmot'],
+  ['Хочешь тату по своему эскизу — пиши в TG ', '@IoriGmot', 'https://t.me/IoriGmot', ', тоже обсудим'],
+  ['Хочешь скидку — подпишись на канал ', 't.me/stillalive_tg', 'https://t.me/stillalive_tg'],
 ];
 
 export function createFooter() {
@@ -24,7 +24,7 @@ export function createFooter() {
   const content = document.createElement('div');
   content.className = 'stillalive-footer__content';
   const heading = document.createElement('h2');
-  heading.textContent = 'Долистал до конца? Значит пора познакомиться';
+  heading.textContent = 'Долистал до конца? Значит пора познакомиться';
 
   const messages = document.createElement('div');
   messages.className = 'stillalive-footer__messages';

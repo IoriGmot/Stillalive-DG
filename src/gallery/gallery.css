@@ -4,6 +4,22 @@
   background: var(--surface-gallery);
 }
 
+.stillalive-gallery__bar {
+  position: sticky;
+  inset-block-start: var(--gallery-bar-top, 0px);
+  z-index: 2;
+}
+
+.stillalive-gallery__bar:has(:focus-visible) {
+  inset-block-start: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stillalive-gallery__bar[data-revealing] {
+    transition: inset-block-start 300ms ease-in-out;
+  }
+}
+
 .stillalive-gallery__main {
   padding: var(--gallery-inset);
   margin-block-end: 60px;
@@ -31,6 +47,28 @@
   block-size: auto;
 }
 
+.stillalive-gallery__grid button {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.stillalive-gallery__grid button:focus-visible {
+  position: relative;
+}
+
+.stillalive-gallery__grid button:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 2px solid var(--accent-default);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
 .stillalive-gallery__empty {
   margin: var(--space-32) 0;
   color: var(--color-near-white);
@@ -38,12 +76,44 @@
   text-align: center;
 }
 
+.stillalive-gallery__about {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-10);
+  margin-block-start: calc(60px + var(--gallery-inset));
+  color: var(--text-near-white-muted);
+  font: 400 16px / 1.5 'Roboto Flex Variable', sans-serif;
+  letter-spacing: 0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.stillalive-gallery__about h1 {
+  max-inline-size: 615px;
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.45;
+  font-weight: 200;
+  letter-spacing: 0.03em;
+  font-variation-settings: 'wdth' var(--font-roboto-flex-display-wdth), 'YOPQ' var(--font-roboto-flex-display-yopq);
+}
+
+.stillalive-gallery__about p { max-inline-size: 900px; margin: 0; }
+.stillalive-gallery__main:has(.stillalive-gallery__about) { margin-block-end: var(--space-40); }
+
 .stillalive-gallery > .stillalive-gallery__top {
-  position: absolute;
+  position: fixed;
   inset: auto var(--space-32) var(--space-20) auto;
+  z-index: 1;
 }
 
 @container stillalive-gallery (min-width: 1024px) {
   .stillalive-gallery__main { margin-block-end: 120px; }
   .stillalive-gallery__grid { column-gap: var(--gallery-column-gap-wide); }
+  .stillalive-gallery__main:has(.stillalive-gallery__about) { margin-block-end: 100px; }
+  .stillalive-gallery__about { margin-block-start: calc(120px + var(--gallery-inset)); font-size: 20px; }
+  .stillalive-gallery__about h1 {
+    font-size: 48px;
+    white-space: nowrap;
+  }
 }

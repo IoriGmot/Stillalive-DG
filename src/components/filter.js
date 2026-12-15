@@ -4,7 +4,8 @@ import './filter.css';
 
 export function createFilter({
   items = [], selected = items[0]?.id, fits = 'All', showLayers = false,
-  inlineLimit = showLayers ? 6 : 3, onSelect,
+  inlineLimit = showLayers ? 6 : 3,
+  menuPlatform = fits === '<3' ? 'mobile' : 'web', onSelect,
 } = {}) {
   const root = document.createElement('div');
   root.className = 'stillalive-filter';
@@ -18,10 +19,17 @@ export function createFilter({
 
   const mobile = fits === '<3';
   const medium = fits === '>3';
+  const fullscreenMenu = menuPlatform === 'mobile';
   const count = mobile ? 0 : medium ? inlineLimit : items.length;
+  const menuItems = items.slice(count);
+  const defaultLabel = mobile ? 'Все работы' : 'Ещё фильтры';
   const inline = [];
   let trigger;
   let overlay;
+
+  function selectedMenuItem() {
+    return menuItems.find(item => item.id === selected);
+  }
 
   function select(item) {
     selected = item.id;
@@ -29,9 +37,10 @@ export function createFilter({
       entry.button.toggleAttribute('data-selected', entry.item.id === selected);
       entry.button.setAttribute('aria-pressed', String(entry.item.id === selected));
     }
-    if (mobile && trigger) trigger.firstChild.textContent = item.label;
-    if (medium && trigger) {
-      trigger.toggleAttribute('data-selected', items.slice(count).some(entry => entry.id === selected));
+    if (trigger) {
+      const active = selectedMenuItem();
+      trigger.firstChild.textContent = active?.label ?? defaultLabel;
+      trigger.toggleAttribute('data-selected', mobile || Boolean(active));
     }
     close();
     onSelect?.(item);
@@ -54,7 +63,7 @@ export function createFilter({
     overlay.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
     trigger.lastChild.src = openChevron;
-    if (mobile) overlay.showModal();
+    if (fullscreenMenu) overlay.showModal();
     overlay.querySelector('button')?.focus();
   }
 
@@ -65,16 +74,17 @@ export function createFilter({
   }
 
   if (mobile || medium) {
+    const active = selectedMenuItem();
     trigger = createFilterButton({
-      label: mobile ? (items.find(item => item.id === selected)?.label ?? 'Все работы') : 'Ещё фильтры',
+      label: active?.label ?? defaultLabel,
       control: 'Closed',
-      selected: mobile || items.slice(count).some(item => item.id === selected),
+      selected: mobile || Boolean(active),
       onClick: toggle,
     });
-    overlay = document.createElement(mobile ? 'dialog' : 'div');
+    overlay = document.createElement(fullscreenMenu ? 'dialog' : 'div');
     overlay.className = 'stillalive-filter__overlay';
     overlay.hidden = true;
-    if (mobile) {
+    if (fullscreenMenu) {
       overlay.setAttribute('aria-label', 'Фильтры галереи');
       overlay.addEventListener('cancel', event => {
         event.preventDefault();
@@ -91,7 +101,7 @@ export function createFilter({
         }
       });
     }
-    overlay.append(createListMenu({ platform: mobile ? 'mobile' : 'web', items: items.slice(count), onSelect: select, onClose: close }));
+    overlay.append(createListMenu({ platform: menuPlatform, items: menuItems, onSelect: select, onClose: close }));
     root.append(trigger, overlay);
   }
 

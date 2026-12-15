@@ -12,14 +12,16 @@
   --palette-c084fc-80: #c084fccc;
   --palette-e0d7e4: #e0d7e4;
   --palette-e0d7e4-80: #e0d7e4cc;
-  --palette-ece6ef: #a48daf;
+  --palette-ece6ef: #ceb0dd;
   --palette-ece6ef-80: #ece6efcc;
   --palette-1c0a31: #1c0a31;
   --palette-1c0a31-80: #1c0a31cc;
   --palette-2b104c: #2b104c;
   --palette-421974: #421974;
+  --palette-331358: #331358;
   --size-4: 4px;
   --size-8: 8px;
+  --size-10: 10px;
   --size-12: 12px;
   --size-16: 16px;
   --size-20: 20px;
@@ -44,11 +46,13 @@
   --surface-scroll-pressed: var(--palette-e0d7e4-80);
   --surface-filter: var(--palette-2b104c);
   --surface-gallery: var(--palette-421974);
+  --surface-viewer: var(--palette-331358);
   --text-ink-soft: var(--palette-1c0a31-80);
   --text-near-white-muted: var(--palette-fbf3fe-50);
   --text-credit: var(--palette-fbf3fe-50);
   --space-4: var(--size-4);
   --space-8: var(--size-8);
+  --space-10: var(--size-10);
   --space-12: var(--size-12);
   --space-16: var(--size-16);
   --space-20: var(--size-20);
@@ -60,4 +64,5 @@
   --gallery-column-gap-compact: var(--size-16);
   --gallery-column-gap-wide: var(--size-20);
   --gallery-row-gap: var(--size-20);
+  --viewer-control-inset: var(--size-20);
 }

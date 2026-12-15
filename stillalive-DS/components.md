@@ -22,7 +22,9 @@
 
 ## [Viewer](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=19-1141)
 
-При открытии работы используется Fit to height. Десктоп: высота вьюпорта минус высоты хедера, строки фильтров и резерв под видимую верхушку плиток с отступом (62 px в макете). Мобильный: при открытии шапка скрыта, при начале прокрутки вниз сразу возвращается. Высоту подбираем так, чтобы сверху была видна часть плиток под вьювером. Fit to width вписывает изображение по ширине, включая исходники уже области просмотра. Колесо прокручивает страницу; Ctrl + колесо и pinch меняют масштаб, селектор показывает текущий процент. До высоты исходника вьювер растёт и сдвигает плитку вниз. Сверх исходной высоты вьювер фиксируется на ней, изображение перемещается внутри. Правило ограничения высоты действует и для Fit to width.
+При открытии работы страница прокручивается к верхнему краю Viewer. Шапка скрыта до закрытия Viewer и на десктопе, и на мобильном. Фильтры остаются выше него в потоке. В режиме Fit to height высота пересчитывается по видимой области окна с резервом 62 px. В него входят отступ галереи 20 px и видимые 42 px первого ряда плиток. Для исходника ниже доступной высоты Viewer занимает его естественную высоту.
+
+В меню масштаба четыре пункта: Fit to height, Fit to width, Zoom 100% и Enter full screen / Exit full screen. Fit to width вписывает изображение по ширине. Zoom 100% возвращает размер оригинала. При открытии у селектора появляется подсказка про Ctrl + колесо. Обычное колесо прокручивает страницу. Ctrl + колесо и жест двумя пальцами меняют масштаб, а селектор показывает текущий процент. При увеличении Viewer растёт до высоты исходника, после чего изображение можно перемещать внутри. Полосы Scroll X и Y появляются по мере переполнения по соответствующей оси. В полноэкранном режиме область Viewer занимает весь экран.
 
 | Свойство | Тип | По умолчанию | Значения |
 | --- | --- | --- | --- |
@@ -66,7 +68,7 @@
 
 ## [DropdownListItem](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=13-333)
 
-Centered menu row. TextListItem sets the label. Long labels wrap and the row grows from a minimum height of 52 px.
+Строка меню высотой 52 px. Длинная подпись обрезается в конце строки. Компонент Tooltip показывает её целиком при наведении или фокусе с клавиатуры.
 
 | Свойство | Тип | По умолчанию | Значения |
 | --- | --- | --- | --- |
@@ -134,6 +136,10 @@ Centered menu row. TextListItem sets the label. Long labels wrap and the row gro
 
 Первая реализация для ревью в Storybook — [Button](../src/components/button.js). `createButton` принимает подпись `label` и обработчик `onClick`. Нативная кнопка поддерживает клавиатуру. Состояния Hover и ActivePressed следуют за указателем и нажатием, фокус виден при навигации с клавиатуры. Минимальная высота 48 px, скругление 2 px, стиль текста `Control/Label`. В Storybook есть исходная подпись и пример «Контакты».
 
+## [Tooltip](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=114-543)
+
+Свойство `Side` задаёт положение стрелки. Поддерживаются `Right`, `Left`, `Top`, `Bottom`, `Top left`, `Top right`, `Bottom left` и `Bottom right`. Текст выровнен влево, подсказка подстраивает ширину под содержимое с учётом переносов. Если у края окна не хватает места, подсказка меняет сторону. Закрывается по Escape, при прокрутке и при смене размера окна.
+
 ## Реализации для ревью в Storybook
 
 | Компонент | Реализация | Что проверяем |
@@ -142,20 +148,21 @@ Centered menu row. TextListItem sets the label. Long labels wrap and the row gro
 | Footer | [footer.js](../src/components/footer.js) | Переход на 1024 px, перенос текста и ссылки на Telegram |
 | Filter-button | [controls.js](../src/components/controls.js) | Наведение, нажатие, выбранное состояние и три положения шеврона из Figma |
 | Filter | [filter.js](../src/components/filter.js) | `All`, `>3`, `<3`, выбор категории и закрытие списка с возвратом фокуса |
-| DropdownListItem | [controls.js](../src/components/controls.js) | Состояния нативной кнопки и перенос длинной подписи |
+| DropdownListItem | [controls.js](../src/components/controls.js) | Однострочная подпись с многоточием в конце и подсказкой при наведении |
 | ButtonIcon | [controls.js](../src/components/controls.js) | Кнопка 48 × 48 px, замена иконки и доступное имя |
 | ListMenu | [list-menu.js](../src/components/list-menu.js) | Десктопный список 240 px и мобильный список с прокруткой и кнопкой закрытия |
 | Selector | [controls.js](../src/components/controls.js) | Подпись, шеврон и взаимодействие со списком в изолированной истории |
 | Scroll | [controls.js](../src/components/controls.js) | Оси X и Y, состояние при наведении и перетаскивании, управление клавиатурой |
+| Tooltip | [tooltip.js](../src/components/tooltip.js) | Восемь положений стрелки, наведение, клавиатурный фокус и закрытие по Escape |
 
-Ширина Header и Footer определяется контейнером. Формат `Filter` передаётся явно через `fits`, порядок и подписи категорий — через `items`. У `Selector` состояние раскрытия задаёт потребитель, а `Scroll` передаёт значение от 0 до 100 через `onInput`.
+Ширина Header и Footer определяется контейнером. Формат `Filter` передаётся через `fits`, порядок и подписи категорий — через `items`. В витрине до 768 px включительно кнопка раскрывает полноэкранный `ListMenu`, от 769 px — выпадающий список, если часть категорий скрыта. У `Selector` состояние раскрытия задаёт потребитель, а `Scroll` передаёт значение от 0 до 100 через `onInput`.
 
 ## Применение в WIP
 
 - На [макете 768 px](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=10-1335) стоит компактный Header. Кнопка «Контакты» центрирована и ограничена шириной 506 px через [экземпляр кнопки в исходнике](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=41-742).
 - В [макете 1921](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=1-112) и [макете 1922](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=1-191) стоит актуальный широкий Header высотой 141 px.
 - Широкий Header `min-842` применяется при ширине контейнера от 842 px. На границе между логотипом и кнопкой остаётся 5 px, по краям — по 24 px. При меньшей ширине используется компактный `base`. [Образец Figma на 842 px](https://www.figma.com/design/w1VT0XWhqWnPDurfvB9tRx/Stillalive-drawing-gallery?node-id=98-538)
-- `DropdownListItem` переносит длинный текст и растёт от 52 px. Все три состояния проверены в меню шириной 240 и 318 px.
+- В Storybook `DropdownListItem` обрезает длинный текст в конце строки. Полный текст показывает Tooltip.
 - Все десять категорий в `Filter / Fits=All` собраны из `Filter-button`, включая «Процесски».
 
 Иконки и исходные изображения перечислены в [Assets](assets.md).

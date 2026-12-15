@@ -24,7 +24,7 @@ export function createHeader({ onContacts } = {}) {
   const brand = document.createElement('div');
   brand.className = 'stillalive-brand';
   brand.setAttribute('role', 'img');
-  brand.setAttribute('aria-label', 'Stillalive — татуировки');
+  brand.setAttribute('aria-label', 'Stillalive — татуировки');
   brand.append(brandImage(wide, 'wide'), brandImage(wordmark, 'wordmark'), brandImage(sign, 'sign'), brandImage(title, 'title'));
 
   const contacts = createButton({ label: 'Контакты', onClick: onContacts });

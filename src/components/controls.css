@@ -42,7 +42,9 @@
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .stillalive-filter-button {

@@ -13,4 +13,4 @@ export default {
 };
 
 export const Default = {};
-export const LongLabel = { args: { width: 240, label: 'Подборка эскизов и фотографий готовых татуировок по индивидуальным проектам' } };
+export const LongLabel = { args: { width: 240, label: 'Подборка эскизов и фотографий готовых татуировок по индивидуальным проектам' } };

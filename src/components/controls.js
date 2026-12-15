@@ -1,5 +1,6 @@
 import { createButton } from './button.js';
 import { createIcon } from './icons.js';
+import { attachTooltip } from './tooltip.js';
 import './controls.css';
 
 export function createButtonIcon({ icon = 'General', label, onClick }) {
@@ -34,6 +35,12 @@ export function createFilterButton({ label = 'Фильтр', selected = false, c
 export function createDropdownListItem({ label = 'List item', onClick } = {}) {
   const button = createButton({ label, onClick });
   button.classList.add('stillalive-control', 'stillalive-dropdown-row');
+  attachTooltip(button, {
+    text: label,
+    side: 'Bottom',
+    enabled: () => button.scrollWidth > button.clientWidth,
+    repeatsLabel: true,
+  });
   return button;
 }
 
@@ -48,18 +55,20 @@ export function createScroll({ axis = 'X', label, value = 0, onInput } = {}) {
   input.setAttribute('aria-label', label ?? (axis === 'Y' ? 'Вертикальная прокрутка' : 'Горизонтальная прокрутка'));
   if (axis === 'Y') input.setAttribute('aria-orientation', 'vertical');
 
-  function update() {
-    track.style.setProperty('--scroll-offset', (input.valueAsNumber / 100) + '');
-  }
-
-  update();
   input.addEventListener('input', () => {
-    update();
+    setScrollValue(track, input.valueAsNumber);
     onInput?.(input.valueAsNumber);
   });
   const thumb = document.createElement('span');
   thumb.className = 'stillalive-scroll__thumb';
   thumb.setAttribute('aria-hidden', 'true');
   track.append(input, thumb);
+  setScrollValue(track, value);
   return track;
+}
+
+export function setScrollValue(track, value) {
+  const input = track.querySelector('input');
+  input.value = Math.round(value);
+  track.style.setProperty('--scroll-offset', String(input.valueAsNumber / 100));
 }
